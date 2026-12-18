@@ -67,7 +67,7 @@ function peso(v){return "₱"+Number(v).toLocaleString("en-PH")}
 function telegramLink(item){let m="Hello, I would like to check availability and details for: "+item.name+". Please let me know if it is still available.";return TELEGRAM+"?text="+encodeURIComponent(m)}
 function renderCategories(){document.getElementById("categoryList").innerHTML=categories.map(([n,e])=>`<button class="category ${activeCategory===n?"active":""}" onclick="chooseCategory('${n}')"><span class="emoji">${e}</span><span>${n}</span></button>`).join("")}
 function chooseCategory(n){activeCategory=n;renderCategories();renderProducts();document.getElementById("listings").scrollIntoView({behavior:"smooth"})}
-function renderProducts()
+function renderProducts(){
  let q=document.getElementById("search").value.toLowerCase().trim();
  let list=items.filter(x=>(activeCategory==="All"||x.category===activeCategory)&&(x.name+" "+x.category+" "+x.location).toLowerCase().includes(q));
  let s=document.getElementById("sort").value;
